@@ -1,0 +1,8 @@
+{
+  "id": "kitchen",
+  "name": "Hilbert's Kitchen",
+  "short": "Kitchen",
+  "file": "Hilberts_Kitchen.html",
+  "theme": "#0c1c18",
+  "description": "An endless wall of food. Pick one, pick what happens to it, and walk right until a finished dish is in front of you. See how many dishes are still possible at every step."
+}

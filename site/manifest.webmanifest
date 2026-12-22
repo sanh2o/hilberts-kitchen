@@ -1,0 +1,39 @@
+{
+  "name": "Hilbert's Kitchen",
+  "short_name": "Kitchen",
+  "description": "An endless wall of food. Pick one, pick what happens to it, and walk right until a finished dish is in front of you. See how many dishes are still possible at every step.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0c1c18",
+  "theme_color": "#0c1c18",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

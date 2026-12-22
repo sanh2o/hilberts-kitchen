@@ -1,0 +1,9 @@
+// Builds every food in every cut and every state, then random dishes, and looks for errors.
+// Run: node tests/models_test.mjs [number of random dishes]
+import * as E from '../source/engine.js'; import { buildFood } from '../source/food_models.js'; import { buildDish } from '../source/dish_models.js';
+const N = +(process.argv[2] || 1500), bad = [], R = E.rng(2026); let n = 0; const t0 = Date.now();
+const ok = (F, name) => { n++; const s = F.solid; if (!s.count) bad.push('empty: ' + name); for (const k of ['p', 'n', 'c', 's']) for (const x of s[k]) if (!Number.isFinite(x)) { bad.push('bad number: ' + name); return; } };
+for (const b of E.FOODS) { const g = E.GROUPS[b.group]; for (const t of g.cut) try { ok(buildFood(b, Math.floor(R() * b.varieties.length), g.cond[0], t), b.name + ' ' + t); } catch (e) { bad.push(b.name + ' ' + t + ': ' + e.message); } for (const c of g.cond) try { ok(buildFood(b, Math.floor(R() * b.varieties.length), c, g.cut[0]), b.name + ' ' + c); } catch (e) { bad.push(b.name + ' ' + c + ': ' + e.message); } }
+console.log('foods:', n, 'models built,', bad.length, 'problems,', Date.now() - t0, 'ms'); const t1 = Date.now(), forms = new Set(); let v = 0, big = 0;
+for (let i = 0; i < N; i++) { const p = E.randomPath(['veg', 'vegan', 'all'][i % 3], 1 + i % 8, R), nm = E.dishName(p); forms.add(nm.form + '/' + nm.variant); try { const F = buildDish(p); ok(F, nm.full); v += F.solid.count; big = Math.max(big, F.solid.count); E.tastingNote(p); E.recipe(p); } catch (e) { bad.push(nm.full + ' [' + E.roomOf(p) + ']: ' + e.stack.split('\n').slice(0, 2).join(' ')); } }
+console.log('dishes:', N, 'built in', forms.size, 'kinds and styles, average', Math.round(v / N), 'points, largest', big, ',', ((Date.now() - t1) / N).toFixed(1), 'ms each'); console.log(bad.length ? bad.slice(0, 20) : 'no problems'); process.exit(bad.length ? 1 : 0);
